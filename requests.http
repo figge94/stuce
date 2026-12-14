@@ -1,0 +1,7 @@
+### Hämta alla rum
+GET http://localhost:8080/api/rooms
+Accept: application/json
+
+### Hämta ett specifikt rum
+GET http://localhost:8080/api/rooms/1
+Accept: application/json

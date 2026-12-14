@@ -1,0 +1,30 @@
+package se.findersson.stuce.controller.api;
+
+import org.springframework.web.bind.annotation.*;
+import se.findersson.stuce.dto.RoomResponse;
+import se.findersson.stuce.service.RoomService;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/rooms")
+public class RoomApiController {
+
+    private final RoomService roomService;
+
+    public RoomApiController(RoomService roomService) {
+        this.roomService = roomService;
+    }
+
+    @GetMapping
+    public List<RoomResponse> getAllRooms() {
+        return roomService.findAll().stream()
+                .map(RoomResponse::from)
+                .toList();
+    }
+
+    @GetMapping("/{id}")
+    public RoomResponse getRoom(@PathVariable Long id) {
+        return RoomResponse.from(roomService.getRoomById(id));
+    }
+}
