@@ -11,6 +11,7 @@ import se.findersson.stuce.repository.UserRepository;
 import se.findersson.stuce.repository.RoomMemberRepository;
 import java.util.Locale;
 import java.util.List;
+import se.findersson.stuce.exception.RoomNotFoundException;
 
 import java.security.SecureRandom;
 
@@ -78,8 +79,7 @@ public class RoomService {
     @Transactional(readOnly = true)
     public Room getRoomById(Long id) {
         return roomRepository.findById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Rummet finns inte."));
+                .orElseThrow(() -> new RoomNotFoundException(id));
     }
 
     @Transactional

@@ -27,3 +27,7 @@ Content-Type: application/json
 
 ### Delete a room
 DELETE http://localhost:8080/api/rooms/1
+
+### Get a non-existing room
+GET http://localhost:8080/api/rooms/999999
+Accept: application/json
