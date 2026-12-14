@@ -5,11 +5,11 @@ import jakarta.validation.constraints.Size;
 
 public record RoomUpdateRequest(
 
-        @NotBlank
-        @Size(max = 100)
+        @NotBlank(message = "Ange ett namn till rummet.")
+        @Size(max = 100, message = "Rummets namn får innehålla högst 100 tecken.")
         String name,
 
-        @Size(max = 500)
+        @Size(max = 500, message = "Beskrivningen får innehålla högst 500 tecken.")
         String description
 ) {
 }

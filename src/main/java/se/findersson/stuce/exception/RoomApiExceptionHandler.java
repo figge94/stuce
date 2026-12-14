@@ -18,10 +18,14 @@ public class RoomApiExceptionHandler {
     @ExceptionHandler(RoomNotFoundException.class)
     public ProblemDetail handleRoomNotFound(RoomNotFoundException ex) {
 
-        return ProblemDetail.forStatusAndDetail(
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.NOT_FOUND,
                 ex.getMessage()
         );
+
+        problem.setTitle("Rummet hittades inte");
+
+        return problem;
     }
 
     // Samlar valideringsfel för respektive fält
@@ -36,9 +40,10 @@ public class RoomApiExceptionHandler {
 
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.BAD_REQUEST,
-                "Validation failed."
+                "Ett eller flera fält innehåller ogiltiga värden."
         );
 
+        problem.setTitle("Valideringsfel");
         problem.setProperty("errors", errors);
 
         return problem;
@@ -48,9 +53,13 @@ public class RoomApiExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ProblemDetail handleInvalidJson(HttpMessageNotReadableException ex) {
 
-        return ProblemDetail.forStatusAndDetail(
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.BAD_REQUEST,
-                "Invalid JSON request."
+                "Anropet innehåller felaktig eller oläsbar JSON."
         );
+
+        problem.setTitle("Ogiltigt anrop");
+
+        return problem;
     }
 }

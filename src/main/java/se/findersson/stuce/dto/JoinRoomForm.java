@@ -10,7 +10,7 @@ public class JoinRoomForm {
     @Size(max = 50, message = "Ditt namn får innehålla högst 50 tecken.")
     private String displayName;
 
-    @NotBlank(message = "Ange en kod till rummer.")
+    @NotBlank(message = "Ange en kod till rummet.")
     @Pattern(
             regexp = "[a-zA-Z0-9]{6}",
             message = "Rummets kod ska bestå av sex bokstäver eller siffror."
