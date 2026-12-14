@@ -1,4 +1,4 @@
-package se.findersson.stuce.entity;
+package se.findersson.stuce.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;

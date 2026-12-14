@@ -1,7 +1,7 @@
 package se.findersson.stuce.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import se.findersson.stuce.entity.Room;
+import se.findersson.stuce.model.Room;
 
 import java.util.Optional;
 
