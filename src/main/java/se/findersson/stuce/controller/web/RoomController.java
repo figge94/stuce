@@ -14,6 +14,7 @@ import se.findersson.stuce.exception.InvalidInviteCodeException;
 import se.findersson.stuce.exception.RoomNotFoundException;
 import se.findersson.stuce.model.Room;
 import se.findersson.stuce.service.RoomService;
+import se.findersson.stuce.dto.RoomEditForm;
 
 @Controller
 @RequestMapping("/rooms")
@@ -119,6 +120,63 @@ public class RoomController {
             // Visar 404-sidan om rummet saknas
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, e.getMessage()
+            );
+        }
+    }
+
+    // Visar formuläret med befintliga rumsuppgifter
+    @GetMapping("/{id}/edit")
+    public String editRoom(@PathVariable Long id, Model model) {
+
+        try {
+            Room room = roomService.getRoomById(id);
+
+            RoomEditForm form = new RoomEditForm();
+            form.setName(room.getName());
+            form.setDescription(room.getDescription());
+
+            model.addAttribute("room", room);
+            model.addAttribute("roomEditForm", form);
+
+            return "rooms/edit";
+
+        } catch (RoomNotFoundException ex) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, ex.getMessage()
+            );
+        }
+    }
+
+    // Sparar ändrade rumsuppgifter
+    @PostMapping("/{id}/edit")
+    public String editRoom(
+            @PathVariable Long id,
+            @Valid @ModelAttribute("roomEditForm") RoomEditForm form,
+            BindingResult bindingResult,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            if (bindingResult.hasErrors()) {
+                model.addAttribute("room", roomService.getRoomById(id));
+                return "rooms/edit";
+            }
+
+            roomService.updateRoom(
+                    id,
+                    form.getName(),
+                    form.getDescription()
+            );
+
+            redirectAttributes.addFlashAttribute(
+                    "successMessage", "Rummet har uppdaterats!"
+            );
+
+            return "redirect:/rooms/" + id;
+
+        } catch (RoomNotFoundException ex) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, ex.getMessage()
             );
         }
     }

@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Redigera rum')}">
+    <title>Redigera rum | Stuce</title>
+</head>
+
+<body class="flex min-h-screen flex-col bg-stuce-background
+             text-stuce-text antialiased">
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="mx-auto w-full max-w-xl flex-1 px-4 py-8 sm:px-6 sm:py-16">
+
+    <a th:href="@{/rooms/{id}(id=${room.id})}"
+       class="text-sm text-stuce-muted hover:text-stuce-primary">
+        &larr; Tillbaka till rummet
+    </a>
+
+    <h1 class="mt-6 text-3xl font-semibold">
+        Redigera rum
+    </h1>
+
+    <p class="mt-2 text-stuce-muted">
+        Uppdatera rummets namn och beskrivning.
+    </p>
+
+    <form th:action="@{/rooms/{id}/edit(id=${room.id})}"
+          th:object="${roomEditForm}"
+          method="post"
+          class="mt-8 space-y-6 rounded-lg border
+                 border-stuce-border bg-stuce-surface p-4 sm:p-6">
+
+        <!-- Rumsnamn -->
+        <div>
+            <label for="name" class="block text-sm font-medium">
+                Rummets namn
+            </label>
+
+            <input type="text"
+                   id="name"
+                   th:field="*{name}"
+                   maxlength="100"
+                   required
+                   class="mt-2 w-full rounded-md border
+                          border-stuce-border px-4 py-3
+                          outline-none focus:border-stuce-primary">
+
+            <p th:if="${#fields.hasErrors('name')}"
+               th:errors="*{name}"
+               class="mt-1 text-sm text-red-600">
+            </p>
+        </div>
+
+        <!-- Beskrivning -->
+        <div>
+            <label for="description" class="block text-sm font-medium">
+                Beskrivning
+                <span class="font-normal text-stuce-muted">
+                    (frivilligt)
+                </span>
+            </label>
+
+            <textarea id="description"
+                      th:field="*{description}"
+                      maxlength="500"
+                      rows="4"
+                      class="mt-2 w-full resize-y rounded-md border
+                             border-stuce-border px-4 py-3
+                             outline-none focus:border-stuce-primary">
+            </textarea>
+
+            <p th:if="${#fields.hasErrors('description')}"
+               th:errors="*{description}"
+               class="mt-1 text-sm text-red-600">
+            </p>
+        </div>
+
+        <button type="submit"
+                class="w-full cursor-pointer rounded-md
+                       bg-stuce-primary px-4 py-3
+                       font-medium text-white transition-colors
+                       hover:bg-stuce-primary-hover">
+            Spara ändringar
+        </button>
+
+        <a th:href="@{/rooms/{id}(id=${room.id})}"
+           class="block text-center text-sm text-stuce-muted
+                  hover:text-stuce-primary">
+            Avbryt
+        </a>
+
+    </form>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

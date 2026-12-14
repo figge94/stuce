@@ -44,6 +44,14 @@
            class="mt-2 text-sm text-stuce-muted">
         </p>
 
+        <a th:href="@{/rooms/{id}/edit(id=${room.id})}"
+           class="mt-4 rounded-md border border-stuce-border
+          bg-stuce-surface px-4 py-2 text-center
+          text-sm font-medium text-stuce-primary
+          transition-colors hover:bg-stuce-accent">
+            Redigera rum
+        </a>
+
         <hr class="my-6 border-stuce-border">
 
         <!-- Channels -->
@@ -111,7 +119,7 @@
         <div class="border-b border-stuce-border px-6 py-5">
 
             <h2 class="text-lg font-semibold">
-                # allmänt
+                #allmänt
             </h2>
 
             <p class="mt-1 text-sm text-stuce-muted">
