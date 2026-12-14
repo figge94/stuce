@@ -180,4 +180,26 @@ public class RoomController {
             );
         }
     }
+
+    // Raderar rummet och återgår till rumslistan
+    @PostMapping("/{id}/delete")
+    public String deleteRoom(
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            roomService.deleteRoom(id);
+
+            redirectAttributes.addFlashAttribute(
+                    "successMessage", "Rummet har raderats."
+            );
+
+            return "redirect:/rooms";
+
+        } catch (RoomNotFoundException ex) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, ex.getMessage()
+            );
+        }
+    }
 }

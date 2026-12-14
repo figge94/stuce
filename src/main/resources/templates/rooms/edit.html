@@ -90,10 +90,119 @@
                   hover:text-stuce-primary">
             Avbryt
         </a>
+    </form>
+
+    <!-- Radering av rum -->
+    <section class="mt-8 rounded-lg border border-red-200
+                bg-stuce-surface p-4 sm:p-6">
+
+        <h2 class="font-semibold text-red-600">
+            Radera rum
+        </h2>
+
+        <p class="mt-2 text-sm text-stuce-muted">
+            Radera rummet och dess medlemskap permanent.
+        </p>
+
+        <button type="button"
+                onclick="document.getElementById('deleteDialog').showModal()"
+                class="mt-4 cursor-pointer rounded-md border
+                   border-red-200 px-4 py-2 text-sm font-medium
+                   text-red-600 transition-colors hover:bg-red-50">
+            Radera rum
+        </button>
+
+    </section>
+
+</main>
+
+<!-- Bekräftelsedialog för radering -->
+<dialog id="deleteDialog"
+        aria-labelledby="deleteDialogTitle"
+        aria-describedby="deleteDialogDescription"
+        class="fixed inset-0 m-auto w-[calc(100%-2rem)]
+               max-w-md rounded-2xl border border-stuce-border
+               bg-stuce-surface p-6 text-stuce-text shadow-2xl
+               backdrop:bg-black/40 backdrop:backdrop-blur-sm">
+
+    <!-- Stängningsknapp -->
+    <button type="button"
+            aria-label="Stäng"
+            onclick="document.getElementById('deleteDialog').close()"
+            class="absolute right-4 top-4 cursor-pointer
+                   text-stuce-muted hover:text-stuce-text">
+        <svg class="h-5 w-5" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+    </button>
+
+    <!-- Raderingsikon -->
+    <div class="mb-5 flex h-12 w-12 items-center
+                justify-center rounded-full
+                bg-red-100 text-red-600">
+
+        <svg class="h-6 w-6" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M3 6h18"/>
+            <path d="M19 6v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6"/>
+            <path d="M8 6V3h8v3"/>
+            <path d="M10 11v6M14 11v6"/>
+
+        </svg>
+
+    </div>
+
+    <h2 id="deleteDialogTitle"
+        class="text-xl font-semibold">
+        Radera rum?
+    </h2>
+
+    <p class="mt-3 text-sm leading-relaxed text-stuce-muted">
+        Är du säker på att du vill radera
+        <strong class="wrap-anywhere text-stuce-text"
+                th:text="${room.name}"></strong>?
+    </p>
+
+    <div id="deleteDialogDescription"
+         class="mt-4 rounded-lg bg-stuce-background
+                p-4 text-sm leading-relaxed text-stuce-muted">
+
+        Rummet och alla dess medlemskap försvinner permanent.
+        Åtgärden kan inte ångras.
+
+    </div>
+
+    <form th:action="@{/rooms/{id}/delete(id=${room.id})}"
+          method="post"
+          class="mt-6 flex flex-col-reverse gap-3
+                 sm:flex-row sm:justify-end">
+
+        <button type="button"
+                autofocus
+                onclick="document.getElementById('deleteDialog').close()"
+                class="cursor-pointer rounded-lg border
+                       border-stuce-border px-4 py-2.5
+                       text-sm font-medium transition-colors
+                       hover:bg-stuce-background">
+            Avbryt
+        </button>
+
+        <button type="submit"
+                class="cursor-pointer rounded-lg bg-red-600
+                       px-4 py-2.5 text-sm font-medium
+                       text-white transition-colors
+                       hover:bg-red-700">
+            Radera rum
+        </button>
 
     </form>
 
-</main>
+</dialog>
 
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 
