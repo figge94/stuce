@@ -14,6 +14,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import se.findersson.stuce.service.RoomService;
 import se.findersson.stuce.model.Room;
 import org.springframework.web.bind.annotation.PathVariable;
+import se.findersson.stuce.exception.RoomNotFoundException;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 @Controller
 @RequestMapping("/rooms")
@@ -94,8 +97,14 @@ public class RoomController {
 
     @GetMapping("/{id}")
     public String showRoom(@PathVariable Long id, Model model) {
-        model.addAttribute("room", roomService.getRoomById(id));
 
-        return "rooms/details";
+        try {
+            model.addAttribute("room", roomService.getRoomById(id));
+            return "rooms/details";
+
+        } catch (RoomNotFoundException e) {
+            // Visa felsidan om rummet saknas
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
+        }
     }
 }

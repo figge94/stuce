@@ -31,3 +31,28 @@ DELETE http://localhost:8080/api/rooms/1
 ### Get a non-existing room
 GET http://localhost:8080/api/rooms/999999
 Accept: application/json
+
+### Testa ogiltiga värden
+POST http://localhost:8080/api/rooms
+Content-Type: application/json
+
+{
+  "displayName": "",
+  "name": "",
+  "description": "Test"
+}
+
+### Hämta ett rum som inte finns
+GET http://localhost:8080/api/rooms/999999
+
+### Uppdatera ett rum som inte finns
+PUT http://localhost:8080/api/rooms/999999
+Content-Type: application/json
+
+{
+  "name": "Testrum",
+  "description": "Test av felhantering"
+}
+
+### Radera ett rum som inte finns
+DELETE http://localhost:8080/api/rooms/999999
