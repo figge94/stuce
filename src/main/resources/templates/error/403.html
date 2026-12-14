@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Åtkomst nekad')}">
+    <title>Åtkomst nekad | Stuce</title>
+</head>
+
+<body class="flex min-h-screen flex-col bg-stuce-background
+             text-stuce-text antialiased">
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="flex flex-1 flex-col items-center justify-center
+             px-6 py-12 text-center sm:py-20">
+
+    <div class="mb-6 rounded-2xl bg-stuce-soft
+                p-5 text-stuce-primary">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             class="h-12 w-12"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+
+        </svg>
+
+    </div>
+
+    <p class="text-sm font-semibold uppercase
+              tracking-widest text-stuce-primary">
+        Fel 403
+    </p>
+
+    <h1 class="mt-4 text-3xl font-semibold
+               tracking-tight sm:text-4xl">
+        Åtkomst nekad.
+    </h1>
+
+    <p class="mt-4 max-w-md text-stuce-muted">
+        Du har inte behörighet att komma åt den här sidan.
+    </p>
+
+    <a th:href="@{/}"
+       class="mt-8 rounded-lg bg-stuce-primary px-6 py-3
+              text-sm font-medium text-white transition
+              hover:bg-stuce-primary-hover">
+        Till startsidan
+    </a>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>
