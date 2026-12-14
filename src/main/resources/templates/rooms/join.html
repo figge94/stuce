@@ -1,10 +1,93 @@
+
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Anslut till rum')}">
+    <title>Anslut till rum | Stuce</title>
 </head>
-<body>
+
+<body class="flex min-h-screen flex-col bg-stuce-background
+             text-stuce-text antialiased">
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="mx-auto w-full max-w-xl flex-1 px-6 py-16">
+
+    <a th:href="@{/}" class="text-sm text-stuce-muted">
+        &larr; Tillbaka
+    </a>
+
+    <h1 class="mt-6 text-3xl font-semibold">
+        Anslut till ett rum
+    </h1>
+
+    <p class="mt-2 text-stuce-muted">
+        Ange ditt namn och inbjudningskoden från din studiegrupp.
+    </p>
+
+    <form th:action="@{/rooms/join}"
+          th:object="${joinRoomForm}"
+          method="post"
+          class="mt-8 space-y-6 rounded-lg border
+                 border-stuce-border bg-stuce-surface p-6">
+
+        <!-- Display name -->
+        <div>
+            <label for="displayName" class="block text-sm font-medium">
+                Ditt namn
+            </label>
+
+            <input type="text"
+                   id="displayName"
+                   th:field="*{displayName}"
+                   placeholder="För- eller smeknamn"
+                   maxlength="50"
+                   required
+                   class="mt-2 w-full rounded-md border
+                          border-stuce-border px-4 py-3
+                          outline-none focus:border-stuce-primary">
+
+            <p th:errors="*{displayName}"
+               class="mt-1 text-sm text-red-600"></p>
+        </div>
+
+        <!-- Invitation code -->
+        <div>
+            <label for="inviteCode" class="block text-sm font-medium">
+                Rumskod
+            </label>
+
+            <input type="text"
+                   id="inviteCode"
+                   th:field="*{inviteCode}"
+                   placeholder="Ex. K8F2M9"
+                   minlength="6"
+                   maxlength="6"
+                   required
+                   autocomplete="off"
+                   class="mt-2 w-full rounded-md border
+                          border-stuce-border px-4 py-3
+                          uppercase tracking-widest
+                          outline-none focus:border-stuce-primary">
+
+            <p
+                    th:errors="*{inviteCode}"
+               class="mt-1 text-sm text-red-600"></p>
+        </div>
+
+        <button type="submit"
+                class="w-full cursor-pointer rounded-md
+                       bg-stuce-primary px-4 py-3
+                       font-medium text-white transition-colors
+                       hover:bg-stuce-primary-hover">
+            Anslut till rum
+        </button>
+
+    </form>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
 
 </body>
 </html>

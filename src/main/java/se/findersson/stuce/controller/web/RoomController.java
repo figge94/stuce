@@ -9,6 +9,8 @@ import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import se.findersson.stuce.dto.JoinRoomForm;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/rooms")
@@ -33,7 +35,27 @@ public class RoomController {
     }
 
     @GetMapping("/join")
-    public String joinRoom() {
+    public String joinRoom(
+            @RequestParam(required = false) String code,
+            Model model) {
+
+        JoinRoomForm joinRoomForm = new JoinRoomForm();
+        joinRoomForm.setInviteCode(code);
+
+        model.addAttribute("joinRoomForm", joinRoomForm);
+
         return "rooms/join";
+    }
+
+    @PostMapping("/join")
+    public String joinRoom(
+            @Valid @ModelAttribute("joinRoomForm") JoinRoomForm joinRoomForm,
+            BindingResult bindingResult) {
+
+        if (bindingResult.hasErrors()) {
+            return "rooms/join";
+        }
+
+        return "redirect:/";
     }
 }
