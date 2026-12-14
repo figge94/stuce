@@ -56,3 +56,25 @@ Content-Type: application/json
 
 ### Radera ett rum som inte finns
 DELETE http://localhost:8080/api/rooms/999999
+
+### Hämta alla användare
+GET http://localhost:8080/api/users
+
+### Hämta användare
+GET http://localhost:8080/api/users/1
+
+### Skapa användare
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "displayName": "Testanvändare"
+}
+
+### Uppdatera användare
+PUT http://localhost:8080/api/users/1
+Content-Type: application/json
+
+{
+  "displayName": "Nytt namn"
+}
