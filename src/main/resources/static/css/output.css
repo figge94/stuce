@@ -318,6 +318,9 @@
   .h-96 {
     height: calc(var(--spacing) * 96);
   }
+  .min-h-125 {
+    min-height: calc(var(--spacing) * 125);
+  }
   .min-h-\[500px\] {
     min-height: 500px;
   }

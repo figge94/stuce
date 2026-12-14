@@ -7,13 +7,13 @@ import jakarta.validation.constraints.Pattern;
 public class JoinRoomForm {
 
     @NotBlank(message = "Ange ditt namn.")
-    @Size(max = 50)
+    @Size(max = 50, message = "Ditt namn får innehålla högst 50 tecken.")
     private String displayName;
 
-    @NotBlank(message = "Ange en rumskod.")
+    @NotBlank(message = "Ange en kod till rummer.")
     @Pattern(
             regexp = "[a-zA-Z0-9]{6}",
-            message = "Rumskoden ska bestå av sex bokstäver eller siffror."
+            message = "Rummets kod ska bestå av sex bokstäver eller siffror."
     )
     private String inviteCode;
 
