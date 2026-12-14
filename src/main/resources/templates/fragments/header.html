@@ -1,0 +1,20 @@
+<header xmlns:th="http://www.thymeleaf.org"
+        th:fragment="header"
+        class="border-b border-stone-200">
+
+    <nav class="mx-auto flex max-w-6xl items-center
+                justify-between px-6 py-5">
+
+        <a th:href="@{/}"
+           class="text-3xl font-bold tracking-tight text-[#35483d]">
+            stuce.
+        </a>
+
+        <a th:href="@{/#about}"
+           class="text-sm text-stone-600 hover:text-stone-900">
+            Om Stuce
+        </a>
+
+    </nav>
+
+</header>

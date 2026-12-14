@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@theme {
+    --color-stuce-background: #f5f5f2;
+    --color-stuce-surface: #ffffff;
+
+    --color-stuce-primary: #35483d;
+    --color-stuce-primary-hover: #29392f;
+
+    --color-stuce-text: #292b28;
+    --color-stuce-muted: #78716c;
+
+    --color-stuce-border: #e7e5e4;
+}
