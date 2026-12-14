@@ -8,7 +8,6 @@ import se.findersson.stuce.model.User;
 import se.findersson.stuce.model.RoomMember;
 import se.findersson.stuce.enums.RoomRole;
 import se.findersson.stuce.repository.RoomRepository;
-import se.findersson.stuce.repository.UserRepository;
 import se.findersson.stuce.repository.RoomMemberRepository;
 import java.util.Locale;
 import java.util.List;
@@ -25,15 +24,16 @@ public class RoomService {
     private final SecureRandom random = new SecureRandom();
 
     private final RoomRepository roomRepository;
-    private final UserRepository userRepository;
+    private final UserService userService;
     private final RoomMemberRepository roomMemberRepository;
 
     public RoomService(
             RoomRepository roomRepository,
-            UserRepository userRepository,
+            UserService userService,
             RoomMemberRepository roomMemberRepository) {
+
         this.roomRepository = roomRepository;
-        this.userRepository = userRepository;
+        this.userService = userService;
         this.roomMemberRepository = roomMemberRepository;
     }
 
@@ -42,7 +42,7 @@ public class RoomService {
                            String name,
                            String description) {
 
-        User user = userRepository.save(new User(displayName));
+        User user = userService.createUser(displayName);
 
         Room room = roomRepository.save(
                 new Room(name, description, generateInviteCode())
@@ -62,7 +62,7 @@ public class RoomService {
                 .findByInviteCode(inviteCode.trim().toUpperCase(Locale.ROOT))
                 .orElseThrow(InvalidInviteCodeException::new);
 
-        User user = userRepository.save(new User(displayName));
+        User user = userService.createUser(displayName);
 
         roomMemberRepository.save(
                 new RoomMember(user, room, RoomRole.MEMBER)
