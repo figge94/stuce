@@ -10,6 +10,7 @@ import se.findersson.stuce.repository.RoomRepository;
 import se.findersson.stuce.repository.UserRepository;
 import se.findersson.stuce.repository.RoomMemberRepository;
 import java.util.Locale;
+import java.util.List;
 
 import java.security.SecureRandom;
 
@@ -52,6 +53,35 @@ public class RoomService {
         return room;
     }
 
+    @Transactional
+    public Room joinRoom(String displayName, String inviteCode) {
+
+        Room room = roomRepository
+                .findByInviteCode(inviteCode.trim().toUpperCase(Locale.ROOT))
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Rumskoden är ogiltig."));
+
+        User user = userRepository.save(new User(displayName));
+
+        roomMemberRepository.save(
+                new RoomMember(user, room, RoomRole.MEMBER)
+        );
+
+        return room;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Room> findAll() {
+        return roomRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public Room getRoomById(Long id) {
+        return roomRepository.findById(id)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Rummet finns inte."));
+    }
+
     private String generateInviteCode() {
         String code;
 
@@ -68,22 +98,5 @@ public class RoomService {
         } while (roomRepository.existsByInviteCode(code));
 
         return code;
-    }
-
-    @Transactional
-    public Room joinRoom(String displayName, String inviteCode) {
-
-        Room room = roomRepository
-                .findByInviteCode(inviteCode.trim().toUpperCase(Locale.ROOT))
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Rumskoden är ogiltig."));
-
-        User user = userRepository.save(new User(displayName));
-
-        roomMemberRepository.save(
-                new RoomMember(user, room, RoomRole.MEMBER)
-        );
-
-        return room;
     }
 }

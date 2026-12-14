@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(${room.name})}"></head>
+
+<body class="flex min-h-screen flex-col bg-stuce-background text-stuce-text">
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
+
+    <a th:href="@{/rooms}" class="text-sm text-stuce-muted">
+        &larr; Tillbaka till rum
+    </a>
+
+    <div class="mt-6 flex items-start justify-between">
+
+        <div>
+            <h1 th:text="${room.name}"
+                class="text-3xl font-semibold"></h1>
+
+            <p th:text="${room.description}"
+               class="mt-2 text-stuce-muted"></p>
+        </div>
+
+        <div class="rounded-lg border border-stuce-border
+                    bg-stuce-surface px-5 py-3">
+
+            <p class="text-xs text-stuce-muted">Rumskod</p>
+
+            <p th:text="${room.inviteCode}"
+               class="mt-1 font-mono font-semibold tracking-widest"></p>
+
+        </div>
+
+    </div>
+
+    <section class="mt-8 rounded-lg border border-stuce-border
+                    bg-stuce-surface p-6">
+
+        <h2 class="text-lg font-semibold">Kanaler</h2>
+
+        <p class="mt-2 text-sm text-stuce-muted">
+            Det finns inga kanaler ännu.
+        </p>
+
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

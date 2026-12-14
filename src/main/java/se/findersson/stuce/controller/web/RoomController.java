@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import se.findersson.stuce.dto.JoinRoomForm;
 import org.springframework.web.bind.annotation.RequestParam;
 import se.findersson.stuce.service.RoomService;
+import se.findersson.stuce.model.Room;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @Controller
 @RequestMapping("/rooms")
@@ -38,13 +40,13 @@ public class RoomController {
             return "rooms/create";
         }
 
-        roomService.createRoom(
+        Room room = roomService.createRoom(
                 roomForm.getDisplayName(),
                 roomForm.getName(),
                 roomForm.getDescription()
         );
 
-        return "redirect:/";
+        return "redirect:/rooms/" + room.getId();
     }
 
     @GetMapping("/join")
@@ -70,15 +72,30 @@ public class RoomController {
         }
 
         try {
-            roomService.joinRoom(
+            Room room = roomService.joinRoom(
                     joinRoomForm.getDisplayName(),
                     joinRoomForm.getInviteCode()
             );
+
+            return "redirect:/rooms/" + room.getId();
+
         } catch (IllegalArgumentException e) {
             bindingResult.rejectValue("inviteCode", "invalid", e.getMessage());
             return "rooms/join";
         }
+    }
 
-        return "redirect:/";
+    @GetMapping
+    public String listRooms(Model model) {
+        model.addAttribute("rooms", roomService.findAll());
+
+        return "rooms/list";
+    }
+
+    @GetMapping("/{id}")
+    public String showRoom(@PathVariable Long id, Model model) {
+        model.addAttribute("room", roomService.getRoomById(id));
+
+        return "rooms/details";
     }
 }
