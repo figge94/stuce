@@ -72,27 +72,23 @@
         </section>
 
         <!-- Invite code -->
-        <section class="mt-auto pt-12">
+        <div class="flex items-center justify-between rounded-lg
+            border border-stuce-border bg-stuce-surface p-4">
 
-            <p class="mb-3 text-xs font-medium uppercase
-                      tracking-wider text-stuce-muted">
-                Inbjudningskod
-            </p>
+    <span id="inviteCode"
+          th:text="${room.inviteCode}"
+          class="font-mono font-semibold tracking-widest">
+    </span>
 
-            <div class="rounded-lg bg-stuce-surface p-4 text-center">
+            <button type="button"
+                    id="copyButton"
+                    onclick="copyInviteCode()"
+                    class="cursor-pointer text-xs font-medium
+                   text-stuce-primary hover:underline">
+                Kopiera
+            </button>
 
-                <span th:text="${room.inviteCode}"
-                      class="font-mono text-lg font-semibold
-                             tracking-widest">
-                </span>
-
-            </div>
-
-            <p class="mt-3 text-xs leading-relaxed text-stuce-muted">
-                Dela koden med dina klasskamrater.
-            </p>
-
-        </section>
+        </div>
 
     </aside>
 
@@ -182,6 +178,25 @@
     </aside>
 
 </main>
+
+<script>
+    async function copyInviteCode() {
+        const code = document.getElementById("inviteCode").textContent.trim();
+        const button = document.getElementById("copyButton");
+
+        try {
+            // Kopiera rumskoden till urklipp
+            await navigator.clipboard.writeText(code);
+            button.textContent = "Kopierad!";
+
+            setTimeout(() => {
+                button.textContent = "Kopiera";
+            }, 2000);
+        } catch {
+            button.textContent = "Försök igen";
+        }
+    }
+</script>
 
 </body>
 </html>
