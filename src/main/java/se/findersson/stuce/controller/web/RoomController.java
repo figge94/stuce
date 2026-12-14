@@ -11,10 +11,17 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import se.findersson.stuce.dto.JoinRoomForm;
 import org.springframework.web.bind.annotation.RequestParam;
+import se.findersson.stuce.service.RoomService;
 
 @Controller
 @RequestMapping("/rooms")
 public class RoomController {
+
+    private final RoomService roomService;
+
+    public RoomController(RoomService roomService) {
+        this.roomService = roomService;
+    }
 
     @GetMapping("/create")
     public String createRoom(Model model) {
@@ -30,6 +37,12 @@ public class RoomController {
         if (bindingResult.hasErrors()) {
             return "rooms/create";
         }
+
+        roomService.createRoom(
+                roomForm.getDisplayName(),
+                roomForm.getName(),
+                roomForm.getDescription()
+        );
 
         return "redirect:/";
     }
@@ -53,6 +66,16 @@ public class RoomController {
             BindingResult bindingResult) {
 
         if (bindingResult.hasErrors()) {
+            return "rooms/join";
+        }
+
+        try {
+            roomService.joinRoom(
+                    joinRoomForm.getDisplayName(),
+                    joinRoomForm.getInviteCode()
+            );
+        } catch (IllegalArgumentException e) {
+            bindingResult.rejectValue("inviteCode", "invalid", e.getMessage());
             return "rooms/join";
         }
 

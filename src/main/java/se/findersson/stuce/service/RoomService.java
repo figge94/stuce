@@ -9,20 +9,21 @@ import se.findersson.stuce.enums.RoomRole;
 import se.findersson.stuce.repository.RoomRepository;
 import se.findersson.stuce.repository.UserRepository;
 import se.findersson.stuce.repository.RoomMemberRepository;
+import java.util.Locale;
 
 import java.security.SecureRandom;
 
 @Service
 public class RoomService {
 
-    private final RoomRepository roomRepository;
-    private final UserRepository userRepository;
-    private final RoomMemberRepository roomMemberRepository;
-
     private static final String CODE_CHARACTERS =
             "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
     private final SecureRandom random = new SecureRandom();
+
+    private final RoomRepository roomRepository;
+    private final UserRepository userRepository;
+    private final RoomMemberRepository roomMemberRepository;
 
     public RoomService(
             RoomRepository roomRepository,
@@ -67,5 +68,22 @@ public class RoomService {
         } while (roomRepository.existsByInviteCode(code));
 
         return code;
+    }
+
+    @Transactional
+    public Room joinRoom(String displayName, String inviteCode) {
+
+        Room room = roomRepository
+                .findByInviteCode(inviteCode.trim().toUpperCase(Locale.ROOT))
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Rumskoden är ogiltig."));
+
+        User user = userRepository.save(new User(displayName));
+
+        roomMemberRepository.save(
+                new RoomMember(user, room, RoomRole.MEMBER)
+        );
+
+        return room;
     }
 }
