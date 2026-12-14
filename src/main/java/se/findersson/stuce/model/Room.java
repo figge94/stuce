@@ -1,6 +1,7 @@
 package se.findersson.stuce.model;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 
 @Entity

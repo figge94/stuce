@@ -11,36 +11,36 @@
 
 <main class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
 
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    <h1 class="text-3xl font-semibold">Rum</h1>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <h1 class="text-3xl font-semibold">Rum</h1>
 
-    <a th:href="@{/rooms/create}"
-       class="rounded-md bg-stuce-primary px-4 py-2 text-white">
-      Skapa rum
-    </a>
-  </div>
+        <a th:href="@{/rooms/create}"
+           class="rounded-md bg-stuce-primary px-4 py-2 text-white">
+            Skapa rum
+        </a>
+    </div>
 
-  <p th:if="${#lists.isEmpty(rooms)}"
-     class="mt-8 text-stuce-muted">
-    Det finns inga rum ännu.
-  </p>
+    <p th:if="${#lists.isEmpty(rooms)}"
+       class="mt-8 text-stuce-muted">
+        Det finns inga rum ännu.
+    </p>
 
-  <div class="mt-8 min-w-0 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 min-w-0 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
-    <a th:each="room : ${rooms}"
-       th:href="@{/rooms/{id}(id=${room.id})}"
-       class="rounded-lg border border-stuce-border
+        <a th:each="room : ${rooms}"
+           th:href="@{/rooms/{id}(id=${room.id})}"
+           class="rounded-lg border border-stuce-border
                   bg-stuce-surface p-6 hover:border-stuce-primary">
 
-      <h2 th:text="${room.name}"
-          class="text-lg font-semibold wrap-anywhere"></h2>
+            <h2 th:text="${room.name}"
+                class="text-lg font-semibold wrap-anywhere"></h2>
 
-      <p th:text="${room.description}"
-         class="mt-2 text-sm text-stuce-muted wrap-anywhere"></p>
+            <p th:text="${room.description}"
+               class="mt-2 text-sm text-stuce-muted wrap-anywhere"></p>
 
-    </a>
+        </a>
 
-  </div>
+    </div>
 
 </main>
 

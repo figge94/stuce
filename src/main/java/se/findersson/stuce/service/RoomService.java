@@ -9,8 +9,10 @@ import se.findersson.stuce.model.RoomMember;
 import se.findersson.stuce.enums.RoomRole;
 import se.findersson.stuce.repository.RoomRepository;
 import se.findersson.stuce.repository.RoomMemberRepository;
+
 import java.util.Locale;
 import java.util.List;
+
 import se.findersson.stuce.exception.RoomNotFoundException;
 
 import java.security.SecureRandom;
