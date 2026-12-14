@@ -9,6 +9,7 @@ import se.findersson.stuce.model.RoomMember;
 import se.findersson.stuce.enums.RoomRole;
 import se.findersson.stuce.repository.RoomRepository;
 import se.findersson.stuce.repository.RoomMemberRepository;
+import se.findersson.stuce.dto.RoomJoinResult;
 
 import java.util.Locale;
 import java.util.List;
@@ -44,7 +45,16 @@ public class RoomService {
                            String name,
                            String description) {
 
-        User user = userService.createUser(displayName);
+        return createRoom(null, displayName, name, description).room();
+    }
+
+    @Transactional
+    public RoomJoinResult createRoom(Long userId,
+                                     String displayName,
+                                     String name,
+                                     String description) {
+
+        User user = resolveUser(userId, displayName);
 
         Room room = roomRepository.save(
                 new Room(name, description, generateInviteCode())
@@ -54,23 +64,36 @@ public class RoomService {
                 new RoomMember(user, room, RoomRole.OWNER)
         );
 
-        return room;
+        return new RoomJoinResult(room, user.getId());
     }
 
     @Transactional
     public Room joinRoom(String displayName, String inviteCode) {
 
+        return joinRoom(null, displayName, inviteCode).room();
+    }
+
+    @Transactional
+    public RoomJoinResult joinRoom(Long userId,
+                                   String displayName,
+                                   String inviteCode) {
+
         Room room = roomRepository
                 .findByInviteCode(inviteCode.trim().toUpperCase(Locale.ROOT))
                 .orElseThrow(InvalidInviteCodeException::new);
 
-        User user = userService.createUser(displayName);
+        User user = resolveUser(userId, displayName);
 
-        roomMemberRepository.save(
-                new RoomMember(user, room, RoomRole.MEMBER)
-        );
+        // Förhindrar dubbla medlemskap
+        if (!roomMemberRepository.existsByUserIdAndRoomId(
+                user.getId(), room.getId())) {
 
-        return room;
+            roomMemberRepository.save(
+                    new RoomMember(user, room, RoomRole.MEMBER)
+            );
+        }
+
+        return new RoomJoinResult(room, user.getId());
     }
 
     @Transactional(readOnly = true)
@@ -103,6 +126,16 @@ public class RoomService {
         roomMemberRepository.deleteAllByRoomId(id);
 
         roomRepository.delete(room);
+    }
+
+    // Återanvänder eller skapar en användare
+    private User resolveUser(Long userId, String displayName) {
+
+        if (userId != null) {
+            return userService.getUserById(userId);
+        }
+
+        return userService.createUser(displayName);
     }
 
     private String generateInviteCode() {

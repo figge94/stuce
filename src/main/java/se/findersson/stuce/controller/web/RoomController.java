@@ -15,15 +15,23 @@ import se.findersson.stuce.exception.RoomNotFoundException;
 import se.findersson.stuce.model.Room;
 import se.findersson.stuce.service.RoomService;
 import se.findersson.stuce.dto.RoomEditForm;
+import jakarta.servlet.http.HttpSession;
+import se.findersson.stuce.dto.RoomJoinResult;
+import se.findersson.stuce.service.SessionService;
 
 @Controller
 @RequestMapping("/rooms")
 public class RoomController {
 
     private final RoomService roomService;
+    private final SessionService sessionService;
 
-    public RoomController(RoomService roomService) {
+    public RoomController(
+            RoomService roomService,
+            SessionService sessionService) {
+
         this.roomService = roomService;
+        this.sessionService = sessionService;
     }
 
     @GetMapping("/create")
@@ -36,24 +44,31 @@ public class RoomController {
     public String createRoom(
             @Valid @ModelAttribute("roomForm") RoomForm roomForm,
             BindingResult bindingResult,
-            RedirectAttributes redirectAttributes) {
+            RedirectAttributes redirectAttributes,
+            HttpSession session) {
 
         if (bindingResult.hasErrors()) {
             return "rooms/create";
         }
 
-        Room room = roomService.createRoom(
+        // Hämtar befintlig användare från sessionen
+        Long userId = sessionService.getCurrentUserId(session);
+
+        RoomJoinResult result = roomService.createRoom(
+                userId,
                 roomForm.getDisplayName(),
                 roomForm.getName(),
                 roomForm.getDescription()
         );
 
-        // Visar en bekräftelse efter omdirigeringen
+        // Sparar användaren i sessionen
+        sessionService.setCurrentUser(session, result.userId());
+
         redirectAttributes.addFlashAttribute(
                 "successMessage", "Ditt rum har skapats!"
         );
 
-        return "redirect:/rooms/" + room.getId();
+        return "redirect:/rooms/" + result.room().getId();
     }
 
     @GetMapping("/join")
@@ -74,23 +89,30 @@ public class RoomController {
     public String joinRoom(
             @Valid @ModelAttribute("joinRoomForm") JoinRoomForm joinRoomForm,
             BindingResult bindingResult,
-            RedirectAttributes redirectAttributes) {
+            RedirectAttributes redirectAttributes,
+            HttpSession session) {
 
         if (bindingResult.hasErrors()) {
             return "rooms/join";
         }
 
         try {
-            Room room = roomService.joinRoom(
+            Long userId = sessionService.getCurrentUserId(session);
+
+            RoomJoinResult result = roomService.joinRoom(
+                    userId,
                     joinRoomForm.getDisplayName(),
                     joinRoomForm.getInviteCode()
             );
+
+            // Sparar användaren i sessionen
+            sessionService.setCurrentUser(session, result.userId());
 
             redirectAttributes.addFlashAttribute(
                     "successMessage", "Du har anslutit till rummet!"
             );
 
-            return "redirect:/rooms/" + room.getId();
+            return "redirect:/rooms/" + result.room().getId();
 
         } catch (InvalidInviteCodeException e) {
             bindingResult.rejectValue(
