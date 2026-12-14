@@ -15,3 +15,12 @@ Content-Type: application/json
   "name": "REST API testrum",
   "description": "Skapat via IntelliJ HTTP Client"
 }
+
+### Update an existing room
+PUT http://localhost:8080/api/rooms/1
+Content-Type: application/json
+
+{
+  "name": "Java studiegrupp",
+  "description": "Uppdaterad beskrivning"
+}

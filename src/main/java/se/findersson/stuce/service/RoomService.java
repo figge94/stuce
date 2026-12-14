@@ -82,6 +82,18 @@ public class RoomService {
                         new IllegalArgumentException("Rummet finns inte."));
     }
 
+    @Transactional
+    public Room updateRoom(Long id, String name, String description) {
+
+        Room room = getRoomById(id);
+
+        // Update editable room properties
+        room.setName(name);
+        room.setDescription(description);
+
+        return roomRepository.save(room);
+    }
+
     private String generateInviteCode() {
         String code;
 
