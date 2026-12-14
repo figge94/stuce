@@ -3,7 +3,11 @@ package se.findersson.stuce.controller.api;
 import org.springframework.web.bind.annotation.*;
 import se.findersson.stuce.dto.RoomResponse;
 import se.findersson.stuce.service.RoomService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import se.findersson.stuce.dto.RoomRequest;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -26,5 +30,22 @@ public class RoomApiController {
     @GetMapping("/{id}")
     public RoomResponse getRoom(@PathVariable Long id) {
         return RoomResponse.from(roomService.getRoomById(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<RoomResponse> createRoom(
+            @Valid @RequestBody RoomRequest request) {
+
+        RoomResponse saved = RoomResponse.from(
+                roomService.createRoom(
+                        request.displayName(),
+                        request.name(),
+                        request.description()
+                )
+        );
+
+        return ResponseEntity.created(
+                URI.create("/api/rooms/" + saved.id())
+        ).body(saved);
     }
 }

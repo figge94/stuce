@@ -5,3 +5,13 @@ Accept: application/json
 ### Hämta ett specifikt rum
 GET http://localhost:8080/api/rooms/1
 Accept: application/json
+
+### Skapa rum
+POST http://localhost:8080/api/rooms
+Content-Type: application/json
+
+{
+  "displayName": "Fredrik",
+  "name": "REST API testrum",
+  "description": "Skapat via IntelliJ HTTP Client"
+}
