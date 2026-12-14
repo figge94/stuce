@@ -94,6 +94,17 @@ public class RoomService {
         return roomRepository.save(room);
     }
 
+    @Transactional
+    public void deleteRoom(Long id) {
+
+        Room room = getRoomById(id);
+
+        // Remove memberships before deleting the room
+        roomMemberRepository.deleteAllByRoomId(id);
+
+        roomRepository.delete(room);
+    }
+
     private String generateInviteCode() {
         String code;
 

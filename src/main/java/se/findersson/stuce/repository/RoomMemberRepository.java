@@ -15,4 +15,6 @@ public interface RoomMemberRepository extends JpaRepository<RoomMember, Long> {
     Optional<RoomMember> findByUserIdAndRoomId(Long userId, Long roomId);
 
     boolean existsByUserIdAndRoomId(Long userId, Long roomId);
+
+    void deleteAllByRoomId(Long roomId);
 }
