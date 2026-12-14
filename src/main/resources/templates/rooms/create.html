@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Skapa rum')}">
+    <title>Skapa rum | Stuce</title>
+</head>
+
+<body class="flex min-h-screen flex-col bg-stuce-background
+             text-stuce-text antialiased">
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="mx-auto w-full max-w-xl flex-1 px-6 py-16">
+
+    <a th:href="@{/}" class="text-sm text-stuce-muted">
+        &larr; Tillbaka
+    </a>
+
+    <h1 class="mt-6 text-3xl font-semibold">
+        Skapa ett rum
+    </h1>
+
+    <p class="mt-2 text-stuce-muted">
+        Skapa en arbetsyta för din grupp.
+    </p>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>
