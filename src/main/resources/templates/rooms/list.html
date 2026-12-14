@@ -9,7 +9,7 @@
 
 <main class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
 
-  <div class="flex items-center justify-between">
+  <div class="flex flex-wrap items-center justify-between gap-4">
     <h1 class="text-3xl font-semibold">Rum</h1>
 
     <a th:href="@{/rooms/create}"
@@ -23,7 +23,7 @@
     Det finns inga rum ännu.
   </p>
 
-  <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="mt-8 min-w-0 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
     <a th:each="room : ${rooms}"
        th:href="@{/rooms/{id}(id=${room.id})}"
@@ -31,10 +31,10 @@
                   bg-stuce-surface p-6 hover:border-stuce-primary">
 
       <h2 th:text="${room.name}"
-          class="text-lg font-semibold"></h2>
+          class="text-lg font-semibold wrap-anywhere"></h2>
 
       <p th:text="${room.description}"
-         class="mt-2 text-sm text-stuce-muted"></p>
+         class="mt-2 text-sm text-stuce-muted wrap-anywhere"></p>
 
     </a>
 

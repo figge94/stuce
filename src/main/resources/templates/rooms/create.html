@@ -10,7 +10,7 @@
 
 <header th:replace="~{fragments/header :: header}"></header>
 
-<main class="mx-auto w-full max-w-xl flex-1 px-6 py-16">
+<main class="mx-auto w-full max-w-xl flex-1 px-4 py-8 sm:px-6 sm:py-16">
 
     <a th:href="@{/}" class="text-sm text-stuce-muted">
         &larr; Tillbaka
@@ -28,7 +28,7 @@
           th:object="${roomForm}"
           method="post"
           class="mt-8 space-y-6 rounded-lg border
-                 border-stuce-border bg-stuce-surface p-6">
+                 border-stuce-border bg-stuce-surface p-4 sm:p-6">
 
         <!-- Display name -->
         <div>

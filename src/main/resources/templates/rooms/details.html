@@ -18,12 +18,13 @@
 
 </div>
 
-<main class="flex flex-1 flex-col lg:flex-row">
+<main class="flex min-w-0 flex-1 flex-col md:flex-row">
 
     <!-- Sidebar -->
     <aside class="flex w-full shrink-0 flex-col
-              border-r border-stuce-border
-              bg-stuce-sidebar p-6 text-stuce-text md:w-64">
+              border-b border-stuce-border
+              bg-stuce-sidebar p-4 text-stuce-text
+              md:w-64 md:border-b-0 md:border-r md:p-6">
 
         <a th:href="@{/rooms}"
            class="mb-6 text-xs text-stuce-muted hover:text-stuce-primary">
@@ -81,13 +82,15 @@
         </section>
 
         <!-- Invite code -->
-        <div class="flex items-center justify-between rounded-lg
-            border border-stuce-border bg-stuce-surface p-4">
+        <div class="mt-6 flex flex-wrap items-center
+            justify-between gap-2 rounded-lg
+            border border-stuce-border
+            bg-stuce-surface p-4">
 
-    <span id="inviteCode"
-          th:text="${room.inviteCode}"
-          class="font-mono font-semibold tracking-widest">
-    </span>
+            <span id="inviteCode"
+                  th:text="${room.inviteCode}"
+                  class="font-mono font-semibold tracking-widest">
+            </span>
 
             <button type="button"
                     id="copyButton"
