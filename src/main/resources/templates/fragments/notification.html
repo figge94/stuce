@@ -1,0 +1,23 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     th:fragment="notification"
+     th:if="${successMessage != null}"
+     role="status"
+     class="flex items-center gap-3 rounded-lg
+            border border-stuce-primary/20
+            bg-stuce-soft p-4 text-sm text-stuce-primary">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         class="h-5 w-5 shrink-0"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2">
+
+        <circle cx="12" cy="12" r="10"/>
+        <path d="m8 12 3 3 5-6"/>
+
+    </svg>
+
+    <span th:text="${successMessage}"></span>
+
+</div>

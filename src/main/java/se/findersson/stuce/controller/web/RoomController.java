@@ -1,22 +1,18 @@
 package se.findersson.stuce.controller.web;
 
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.ui.Model;
-import se.findersson.stuce.dto.RoomForm;
 import jakarta.validation.Valid;
-import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import se.findersson.stuce.dto.JoinRoomForm;
-import org.springframework.web.bind.annotation.RequestParam;
-import se.findersson.stuce.service.RoomService;
-import se.findersson.stuce.model.Room;
-import org.springframework.web.bind.annotation.PathVariable;
-import se.findersson.stuce.exception.RoomNotFoundException;
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import se.findersson.stuce.dto.JoinRoomForm;
+import se.findersson.stuce.dto.RoomForm;
+import se.findersson.stuce.exception.RoomNotFoundException;
+import se.findersson.stuce.model.Room;
+import se.findersson.stuce.service.RoomService;
 
 @Controller
 @RequestMapping("/rooms")
@@ -37,7 +33,8 @@ public class RoomController {
     @PostMapping("/create")
     public String createRoom(
             @Valid @ModelAttribute("roomForm") RoomForm roomForm,
-            BindingResult bindingResult) {
+            BindingResult bindingResult,
+            RedirectAttributes redirectAttributes) {
 
         if (bindingResult.hasErrors()) {
             return "rooms/create";
@@ -49,6 +46,11 @@ public class RoomController {
                 roomForm.getDescription()
         );
 
+        // Visar en bekräftelse efter omdirigeringen
+        redirectAttributes.addFlashAttribute(
+                "successMessage", "Ditt rum har skapats!"
+        );
+
         return "redirect:/rooms/" + room.getId();
     }
 
@@ -57,6 +59,7 @@ public class RoomController {
             @RequestParam(required = false) String code,
             Model model) {
 
+        // Förifyller rumskoden från startsidan
         JoinRoomForm joinRoomForm = new JoinRoomForm();
         joinRoomForm.setInviteCode(code);
 
@@ -68,7 +71,8 @@ public class RoomController {
     @PostMapping("/join")
     public String joinRoom(
             @Valid @ModelAttribute("joinRoomForm") JoinRoomForm joinRoomForm,
-            BindingResult bindingResult) {
+            BindingResult bindingResult,
+            RedirectAttributes redirectAttributes) {
 
         if (bindingResult.hasErrors()) {
             return "rooms/join";
@@ -80,10 +84,18 @@ public class RoomController {
                     joinRoomForm.getInviteCode()
             );
 
+            redirectAttributes.addFlashAttribute(
+                    "successMessage", "Du har anslutit till rummet!"
+            );
+
             return "redirect:/rooms/" + room.getId();
 
         } catch (IllegalArgumentException e) {
-            bindingResult.rejectValue("inviteCode", "invalid", e.getMessage());
+            // Visar felmeddelande vid ogiltig rumskod
+            bindingResult.rejectValue(
+                    "inviteCode", "invalid", e.getMessage()
+            );
+
             return "rooms/join";
         }
     }
@@ -100,11 +112,14 @@ public class RoomController {
 
         try {
             model.addAttribute("room", roomService.getRoomById(id));
+
             return "rooms/details";
 
         } catch (RoomNotFoundException e) {
-            // Visa felsidan om rummet saknas
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
+            // Visar 404-sidan om rummet saknas
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, e.getMessage()
+            );
         }
     }
 }
