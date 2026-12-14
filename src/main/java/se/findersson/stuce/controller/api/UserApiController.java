@@ -1,4 +1,4 @@
-package se.findersson.stuce.controller;
+package se.findersson.stuce.controller.api;
 
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;

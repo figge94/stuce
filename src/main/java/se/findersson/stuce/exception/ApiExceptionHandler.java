@@ -6,15 +6,15 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import se.findersson.stuce.controller.api.RoomApiController;
 
 import java.util.HashMap;
 import java.util.Map;
 
-@RestControllerAdvice(assignableTypes = RoomApiController.class)
-public class RoomApiExceptionHandler {
+@RestControllerAdvice(basePackages = "se.findersson.stuce.controller.api")
 
-    // Hanterar anrop till rum som inte finns
+public class ApiExceptionHandler {
+
+    // Hanterar rum som inte finns
     @ExceptionHandler(RoomNotFoundException.class)
     public ProblemDetail handleRoomNotFound(RoomNotFoundException ex) {
 
@@ -24,6 +24,20 @@ public class RoomApiExceptionHandler {
         );
 
         problem.setTitle("Rummet hittades inte");
+
+        return problem;
+    }
+
+    // Hanterar användare som inte finns
+    @ExceptionHandler(UserNotFoundException.class)
+    public ProblemDetail handleUserNotFound(UserNotFoundException ex) {
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND,
+                ex.getMessage()
+        );
+
+        problem.setTitle("Användaren hittades inte");
 
         return problem;
     }
