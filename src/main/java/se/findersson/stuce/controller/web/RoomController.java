@@ -10,6 +10,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import se.findersson.stuce.dto.JoinRoomForm;
 import se.findersson.stuce.dto.RoomForm;
+import se.findersson.stuce.exception.InvalidInviteCodeException;
 import se.findersson.stuce.exception.RoomNotFoundException;
 import se.findersson.stuce.model.Room;
 import se.findersson.stuce.service.RoomService;
@@ -90,8 +91,7 @@ public class RoomController {
 
             return "redirect:/rooms/" + room.getId();
 
-        } catch (IllegalArgumentException e) {
-            // Visar felmeddelande vid ogiltig rumskod
+        } catch (InvalidInviteCodeException e) {
             bindingResult.rejectValue(
                     "inviteCode", "invalid", e.getMessage()
             );

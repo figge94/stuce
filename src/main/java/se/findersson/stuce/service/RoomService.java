@@ -2,6 +2,7 @@ package se.findersson.stuce.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import se.findersson.stuce.exception.InvalidInviteCodeException;
 import se.findersson.stuce.model.Room;
 import se.findersson.stuce.model.User;
 import se.findersson.stuce.model.RoomMember;
@@ -59,8 +60,7 @@ public class RoomService {
 
         Room room = roomRepository
                 .findByInviteCode(inviteCode.trim().toUpperCase(Locale.ROOT))
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Rumskoden är ogiltig."));
+                .orElseThrow(InvalidInviteCodeException::new);
 
         User user = userRepository.save(new User(displayName));
 
@@ -87,7 +87,6 @@ public class RoomService {
 
         Room room = getRoomById(id);
 
-        // Update editable room properties
         room.setName(name);
         room.setDescription(description);
 
@@ -99,7 +98,6 @@ public class RoomService {
 
         Room room = getRoomById(id);
 
-        // Remove memberships before deleting the room
         roomMemberRepository.deleteAllByRoomId(id);
 
         roomRepository.delete(room);
