@@ -1,0 +1,71 @@
+package se.findersson.stuce.service;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import se.findersson.stuce.model.Room;
+import se.findersson.stuce.model.User;
+import se.findersson.stuce.model.RoomMember;
+import se.findersson.stuce.enums.RoomRole;
+import se.findersson.stuce.repository.RoomRepository;
+import se.findersson.stuce.repository.UserRepository;
+import se.findersson.stuce.repository.RoomMemberRepository;
+
+import java.security.SecureRandom;
+
+@Service
+public class RoomService {
+
+    private final RoomRepository roomRepository;
+    private final UserRepository userRepository;
+    private final RoomMemberRepository roomMemberRepository;
+
+    private static final String CODE_CHARACTERS =
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+    private final SecureRandom random = new SecureRandom();
+
+    public RoomService(
+            RoomRepository roomRepository,
+            UserRepository userRepository,
+            RoomMemberRepository roomMemberRepository) {
+        this.roomRepository = roomRepository;
+        this.userRepository = userRepository;
+        this.roomMemberRepository = roomMemberRepository;
+    }
+
+    @Transactional
+    public Room createRoom(String displayName,
+                           String name,
+                           String description) {
+
+        User user = userRepository.save(new User(displayName));
+
+        Room room = roomRepository.save(
+                new Room(name, description, generateInviteCode())
+        );
+
+        roomMemberRepository.save(
+                new RoomMember(user, room, RoomRole.OWNER)
+        );
+
+        return room;
+    }
+
+    private String generateInviteCode() {
+        String code;
+
+        do {
+            StringBuilder builder = new StringBuilder();
+
+            for (int i = 0; i < 6; i++) {
+                int index = random.nextInt(CODE_CHARACTERS.length());
+                builder.append(CODE_CHARACTERS.charAt(index));
+            }
+
+            code = builder.toString();
+
+        } while (roomRepository.existsByInviteCode(code));
+
+        return code;
+    }
+}
