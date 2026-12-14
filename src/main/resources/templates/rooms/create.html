@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sv" xmlns:th="http://www.thymeleaf.org">
 
@@ -21,8 +22,94 @@
     </h1>
 
     <p class="mt-2 text-stuce-muted">
-        Skapa en arbetsyta för din grupp.
+        Skapa en arbetsyta för din studiegrupp.
     </p>
+
+    <form th:action="@{/rooms/create}"
+          th:object="${roomForm}"
+          method="post"
+          class="mt-8 space-y-6 rounded-lg border
+                 border-stuce-border bg-stuce-surface p-6">
+
+        <!-- Display name -->
+        <div>
+            <label for="displayName" class="block text-sm font-medium">
+                Ditt namn
+            </label>
+
+            <input type="text"
+                   id="displayName"
+                   th:field="*{displayName}"
+                   placeholder="För- eller smeknamn"
+                   maxlength="50"
+                   required
+                   class="mt-2 w-full rounded-md border
+                          border-stuce-border px-4 py-3
+                          outline-none focus:border-stuce-primary">
+
+            <p th:if="${#fields.hasErrors('displayName')}"
+               th:errors="*{displayName}"
+               class="mt-1 text-sm text-red-600">
+            </p>
+        </div>
+
+        <!-- Room name -->
+        <div>
+            <label for="name" class="block text-sm font-medium">
+                Rummets namn
+            </label>
+
+            <input type="text"
+                   id="name"
+                   th:field="*{name}"
+                   placeholder="Ex. Java – Grupparbete"
+                   maxlength="100"
+                   required
+                   class="mt-2 w-full rounded-md border
+                          border-stuce-border px-4 py-3
+                          outline-none focus:border-stuce-primary">
+
+            <p th:if="${#fields.hasErrors('name')}"
+               th:errors="*{name}"
+               class="mt-1 text-sm text-red-600">
+            </p>
+        </div>
+
+        <!-- Description -->
+        <div>
+            <label for="description" class="block text-sm font-medium">
+                Beskrivning
+                <span class="font-normal text-stuce-muted">
+                    (frivilligt)
+                </span>
+            </label>
+
+            <textarea
+                    id="description"
+                    th:field="*{description}"
+                      placeholder="Vad ska ni arbeta med?"
+                      maxlength="500"
+                      rows="4"
+                      class="mt-2 w-full resize-y rounded-md border
+                             border-stuce-border px-4 py-3
+                             outline-none focus:border-stuce-primary">
+            </textarea>
+
+            <p th:if="${#fields.hasErrors('description')}"
+               th:errors="*{description}"
+               class="mt-1 text-sm text-red-600">
+            </p>
+        </div>
+
+        <button type="submit"
+                class="w-full cursor-pointer rounded-md
+                       bg-stuce-primary px-4 py-3
+                       font-medium text-white transition-colors
+                       hover:bg-stuce-primary-hover">
+            Skapa rum
+        </button>
+
+    </form>
 
 </main>
 

@@ -3,14 +3,33 @@ package se.findersson.stuce.controller.web;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.ui.Model;
+import se.findersson.stuce.dto.RoomForm;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 @RequestMapping("/rooms")
 public class RoomController {
 
     @GetMapping("/create")
-    public String createRoom() {
+    public String createRoom(Model model) {
+        model.addAttribute("roomForm", new RoomForm());
         return "rooms/create";
+    }
+
+    @PostMapping("/create")
+    public String createRoom(
+            @Valid @ModelAttribute("roomForm") RoomForm roomForm,
+            BindingResult bindingResult) {
+
+        if (bindingResult.hasErrors()) {
+            return "rooms/create";
+        }
+
+        return "redirect:/";
     }
 
     @GetMapping("/join")
